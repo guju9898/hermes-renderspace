@@ -1,0 +1,21 @@
+name: renderspace
+version: "1.0.0"
+manifest_version: 2
+api_version: 1
+description: "Turn a job-site photo into a photorealistic design concept render in about 30 seconds via the Renderspace API. Registers four tools that make HTTPS calls to www.renderspace.ai with the user's own Renderspace API key, read through Hermes secrets (requires_env) — never from files. Creating a render charges 2 credits to the user's Renderspace account. No hooks, no shell commands, no stored state, no telemetry."
+author: Renderspace
+homepage: https://www.renderspace.ai/developers
+license: MIT
+requires_hermes: ">=0.21.5"
+tags: [image-generation, rendering, design, architecture, construction]
+provides_tools:
+  - renderspace_create_render
+  - renderspace_get_render
+  - renderspace_list_renders
+  - renderspace_get_credits
+provides_hooks: []
+requires_env:
+  - name: RENDERSPACE_API_KEY
+    description: "Renderspace API key (rs_live_...) from a Professional or Business account — create one in the Renderspace web app under Profile -> API Keys."
+    url: "https://www.renderspace.ai/developers"
+    secret: true
